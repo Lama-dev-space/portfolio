@@ -32,8 +32,7 @@ export const profile = {
   email: "lamasultan1100@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/lama-alamri-b96057293",
-    // Fill this in once your GitHub profile is ready, e.g. "https://github.com/your-username"
-    github: "",
+    github: "https://github.com/Lama-dev-space",
   },
   cvPdf: "/cv/Lama_Alamri_CV.pdf",
 };
