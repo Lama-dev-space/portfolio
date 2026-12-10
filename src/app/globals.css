@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
+/* ── Theme ──────────────────────────────────────────────────────────
+   Two switches on <html>, both saved in the visitor's browser:
+   - data-theme="light"  → light mode (dark is the default)
+   - data-accent="pink"  → pink accent (green is the default)
+   Change the hex values to retheme. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #07090b;
+  --surface: #0d1114;
+  --surface-2: #131a1e;
+  --border: #1f2a30;
+  --fg: #e6edf0;
+  --muted: #8a9aa3;
+  --accent: #3dff9a;
+  --accent-rgb: 61 255 154;
+  --glow-strength: 0.45;
 }
+:root[data-accent="pink"] {
+  --accent: #ff5fb4;
+  --accent-rgb: 255 95 180;
+}
+
+/* Light mode: the neon accents are darkened so text stays readable on white */
+:root[data-theme="light"] {
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --surface-2: #eef2f0;
+  --border: #d9e1dd;
+  --fg: #0d1512;
+  --muted: #55635d;
+  --accent: #078a4c;
+  --accent-rgb: 7 138 76;
+  --glow-strength: 0.15;
+  color-scheme: light;
+}
+:root[data-theme="light"][data-accent="pink"] {
+  --accent: #c81d73;
+  --accent-rgb: 200 29 115;
+}
+
+/* Lets components write `light:hidden` etc. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-display), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), var(--font-arabic), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+/* Smooth fade when switching between light and dark */
+html.theme-fade, html.theme-fade * {
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s !important;
+}
+html[dir="rtl"] {
+  --font-display: var(--font-arabic);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.3);
+}
+
+/* Faint grid behind the page */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(var(--accent-rgb) / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+}
+
+.glow {
+  text-shadow: 0 0 24px rgb(var(--accent-rgb) / var(--glow-strength));
+}
+.glow-box {
+  box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / 0.25), 0 0 40px -10px rgb(var(--accent-rgb) / 0.35);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px -18px rgb(var(--accent-rgb) / 0.5);
+}
+
+.cursor::after {
+  content: "▍";
+  color: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

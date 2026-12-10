@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lama Alamri — Portfolio
 
-## Getting Started
+Personal portfolio and CV, in English and Arabic. Built with Next.js, React and Tailwind CSS.
 
-First, run the development server:
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. The site sends you to `/en` or `/ar` based on your browser language.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All the text lives in `src/content/`. You normally won't need to touch the page code.
 
-## Learn More
+| File | What it holds |
+| --- | --- |
+| `src/content/profile.ts` | Name, title, tagline, about text, terminal lines, email, social links |
+| `src/content/cv.ts` | Experience, education, certificates, skills |
+| `src/content/projects.ts` | Projects and project categories |
+| `src/i18n/dictionary.ts` | Interface text (buttons, headings) in both languages |
+| `public/cv/Lama_Alamri_CV.pdf` | The PDF behind the "Download CV" buttons |
 
-To learn more about Next.js, take a look at the following resources:
+### Add a project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Open `src/content/projects.ts`.
+2. Copy an existing project object and give it a new `slug`.
+3. Set its `category` (`ml`, `data`, `web`, or a new one you add to `categories`).
+4. Fill in the `en` and `ar` text, `stack`, and optional `links` (GitHub, demo, paper).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The project card, filter tab (in the Projects section of the home page) and the detail page (`/en/projects/<slug>`) are created for you.
+A category with no projects shows a "Coming soon" card.
 
-## Deploy on Vercel
+### Change the colors
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Edit the variables at the top of `src/app/globals.css`. There are four combinations:
+dark/light (the sun/moon button) × green/pink (the color button). Dark + green is the
+default, and each visitor's choice is saved in their browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploying
+
+Push this repository to GitHub, then import it at https://vercel.com/new.
+Every push to `main` redeploys the site automatically.
