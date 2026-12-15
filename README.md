@@ -13,7 +13,7 @@ Then open http://localhost:3000. The site sends you to `/en` or `/ar` based on y
 
 ## Editing content
 
-All the text lives in `src/content/`. You normally won't need to touch the page code.
+All the text lives in `src/content/`. 
 
 | File | What it holds |
 | --- | --- |
