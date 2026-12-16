@@ -5,7 +5,7 @@ import SocialLinks from "./SocialLinks";
 
 export default function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
-    <footer className="border-t border-border/60">
+    <footer className="border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row">
         <p className="font-mono text-xs text-muted">
           {t.footer} <span className="text-accent">{profile.name[lang]}</span>

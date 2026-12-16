@@ -17,7 +17,7 @@ All the text lives in `src/content/`.
 
 | File | What it holds |
 | --- | --- |
-| `src/content/profile.ts` | Name, title, tagline, about text, terminal lines, email, social links |
+| `src/content/profile.ts` | Name, title, tagline, about text, email, social links |
 | `src/content/cv.ts` | Experience, education, certificates, skills |
 | `src/content/projects.ts` | Projects and project categories |
 | `src/i18n/dictionary.ts` | Interface text (buttons, headings) in both languages |
@@ -36,8 +36,12 @@ A category with no projects shows a "Coming soon" card.
 ### Change the colors
 
 Edit the variables at the top of `src/app/globals.css`. There are four combinations:
-dark/light (the sun/moon button) × green/pink (the color button). Dark + green is the
+dark/light (the sun/moon button) × blue/pink (the color button). Dark + blue is the
 default, and each visitor's choice is saved in their browser.
+
+### The sound game
+
+The "find the odd one out" bars on the home page are in `src/components/SoundGame.tsx`.
 
 ## Deploying
 

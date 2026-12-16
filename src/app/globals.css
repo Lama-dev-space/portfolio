@@ -3,40 +3,43 @@
 /* ── Theme ──────────────────────────────────────────────────────────
    Two switches on <html>, both saved in the visitor's browser:
    - data-theme="light"  → light mode (dark is the default)
-   - data-accent="pink"  → pink accent (green is the default)
-   Change the hex values to retheme. */
+   - data-accent="pink"  → pink (blue is the default) */
 :root {
-  --bg: #07090b;
-  --surface: #0d1114;
-  --surface-2: #131a1e;
-  --border: #1f2a30;
-  --fg: #e6edf0;
-  --muted: #8a9aa3;
-  --accent: #3dff9a;
-  --accent-rgb: 61 255 154;
-  --glow-strength: 0.45;
+  --bg: #000;
+  --glass: 15 19 24;
+  --line: 140 200 235;
+  --fg: #eef6fb;
+  --muted: #b3c8d8;
+  --accent: #6fd0ff;
+  --accent-rgb: 111 208 255;
 }
 :root[data-accent="pink"] {
-  --accent: #ff5fb4;
-  --accent-rgb: 255 95 180;
+  --bg: #000;
+  --glass: 23 17 21;
+  --line: 245 170 205;
+  --fg: #fdf2f7;
+  --muted: #dcc2d2;
+  --accent: #ff9fca;
+  --accent-rgb: 255 159 202;
 }
-
-/* Light mode: the neon accents are darkened so text stays readable on white */
 :root[data-theme="light"] {
-  --bg: #f5f7f6;
-  --surface: #ffffff;
-  --surface-2: #eef2f0;
-  --border: #d9e1dd;
-  --fg: #0d1512;
-  --muted: #55635d;
-  --accent: #078a4c;
-  --accent-rgb: 7 138 76;
-  --glow-strength: 0.15;
+  --bg: #e6eff7;
+  --glass: 248 252 255;
+  --line: 40 90 135;
+  --fg: #0d2236;
+  --muted: #35506a;
+  --accent: #0d568f;
+  --accent-rgb: 13 86 143;
   color-scheme: light;
 }
 :root[data-theme="light"][data-accent="pink"] {
-  --accent: #c81d73;
-  --accent-rgb: 200 29 115;
+  --bg: #f9e9ef;
+  --glass: 255 250 252;
+  --line: 140 40 90;
+  --fg: #361022;
+  --muted: #683a50;
+  --accent: #9a1f5c;
+  --accent-rgb: 154 31 92;
 }
 
 /* Lets components write `light:hidden` etc. */
@@ -44,9 +47,9 @@
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-border: var(--border);
+  --color-surface: rgb(var(--glass) / 0.55);
+  --color-surface-2: rgb(var(--glass) / 0.8);
+  --color-border: rgb(var(--line) / 0.24);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -61,14 +64,13 @@ html {
 }
 /* Smooth fade when switching between light and dark */
 html.theme-fade, html.theme-fade * {
-  transition: background-color 0.3s, border-color 0.3s, color 0.3s !important;
+  transition: background-color 0.4s, border-color 0.4s, color 0.4s !important;
 }
 html[dir="rtl"] {
   --font-display: var(--font-arabic);
 }
 
 body {
-  background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
 }
@@ -77,41 +79,85 @@ body {
   background: rgb(var(--accent-rgb) / 0.3);
 }
 
-/* Faint grid behind the page */
-.bg-grid {
-  background-image:
-    linear-gradient(rgb(var(--accent-rgb) / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
+/* ── Top menu ──
+   No visible bar, only the words. Once you scroll, a soft edgeless fade
+   appears behind them so they never collide with the text below. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(var(--bg) 45%, transparent);
+}
+@supports (animation-timeline: scroll()) {
+  .site-header::before {
+    opacity: 0;
+    animation: menu-fade linear both;
+    animation-timeline: scroll(root);
+    animation-range: 3vh 16vh;
+  }
+}
+@keyframes menu-fade {
+  to { opacity: 0.94; }
 }
 
 .glow {
-  text-shadow: 0 0 24px rgb(var(--accent-rgb) / var(--glow-strength));
+  text-shadow: 0 0 24px rgb(var(--accent-rgb) / 0.35);
 }
 .glow-box {
   box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / 0.25), 0 0 40px -10px rgb(var(--accent-rgb) / 0.35);
 }
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: rgb(var(--glass) / 0.8);
+  border: 1px solid rgb(var(--line) / 0.22);
   border-radius: 0.875rem;
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-.card-hover:hover {
-  border-color: rgb(var(--accent-rgb) / 0.5);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 40px -18px rgb(var(--accent-rgb) / 0.5);
 }
 
-.cursor::after {
-  content: "▍";
-  color: var(--accent);
-  animation: blink 1s steps(1) infinite;
+/* ── Project cards: the description opens on hover ── */
+.project-more {
+  display: grid;
+  grid-template-rows: 1fr;
 }
-@keyframes blink {
-  50% { opacity: 0; }
+.project-more > div { overflow: hidden; }
+/* Only where a mouse can hover. On phones the description is always shown. */
+@media (hover: hover) {
+  .project-card { transition: border-color 0.25s, box-shadow 0.25s; }
+  .project-more {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.35s ease, opacity 0.25s;
+  }
+  .project-card:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    box-shadow: 0 0 40px -12px rgb(var(--accent-rgb) / 0.55);
+  }
+  .project-card:is(:hover, :focus-visible) .project-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* ── "Find the odd sound" bars on the home page ── */
+.sound-bar {
+  flex: 1;
+  min-width: 0;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(var(--accent), rgb(var(--accent-rgb) / 0.08));
+  opacity: 0.8;
+  transform-origin: bottom;
+  animation: sway 1.5s ease-in-out infinite alternate;
+}
+.sound-bar.odd { animation-duration: 0.42s; }
+.sound-bar.found {
+  opacity: 1;
+  background: var(--fg);
+  box-shadow: 0 0 24px var(--accent);
+}
+@keyframes sway {
+  from { transform: scaleY(0.55); }
+  to { transform: scaleY(1); }
 }
 
 .fade-up {
@@ -123,9 +169,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  /* The menu's scroll fade stays: it keeps text readable and nothing moves */
+  *, :not(.site-header)::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  /* Nothing moves, so the odd bar is the one with the wrong height */
+  .sound-bar.odd { transform: scaleY(0.3); }
 }

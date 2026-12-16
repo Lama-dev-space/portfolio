@@ -4,13 +4,22 @@ import type { Locale } from "./config";
 const en = {
   nav: { about: "About", experience: "Experience", projects: "Projects", skills: "Skills", cv: "CV", contact: "Contact" },
   switchLang: "العربية",
-  accent: { label: "Switch accent color", green: "green", pink: "pink" },
+  accent: { label: "Switch between blue and pink" },
   theme: { label: "Switch light / dark mode" },
   hero: {
     greeting: "Hi, I'm",
     cta: "View my work",
     cv: "Download CV",
-    available: "Open to entry-level roles",
+    available: "Open to work",
+  },
+  game: {
+    label: "Find the odd sound",
+    playing: "These bars move like a sound, all in one rhythm except one. Click the odd one out.",
+    missed: "Not that one, it's in rhythm. Look for the bar that moves faster.",
+    found: "That's the anomaly. I train models to catch sounds like this one.",
+    reveal: "Show me",
+    again: "Play again",
+    research: "See the research",
   },
   sections: {
     about: "about",
@@ -61,13 +70,22 @@ const en = {
 const ar: typeof en = {
   nav: { about: "نبذة", experience: "الخبرات", projects: "المشاريع", skills: "المهارات", cv: "السيرة الذاتية", contact: "تواصل" },
   switchLang: "English",
-  accent: { label: "تغيير لون الواجهة", green: "أخضر", pink: "وردي" },
+  accent: { label: "التبديل بين الأزرق والوردي" },
   theme: { label: "التبديل بين الوضع الفاتح والداكن" },
   hero: {
     greeting: "مرحبًا، أنا",
     cta: "شاهد أعمالي",
     cv: "تحميل السيرة الذاتية",
-    available: "متاحة لفرص العمل للمبتدئين",
+    available: "متاحة للعمل",
+  },
+  game: {
+    label: "اكتشف الصوت الشاذ",
+    playing: "تتحرك هذه الأعمدة كالصوت بإيقاع واحد، ما عدا عمودًا واحدًا. اضغط على العمود المختلف.",
+    missed: "ليس هذا، فهو ضمن الإيقاع. ابحث عن العمود الأسرع حركة.",
+    found: "هذا هو الصوت الشاذ. أدرّب النماذج على اكتشاف أصوات مثله.",
+    reveal: "أرني الإجابة",
+    again: "العب مجددًا",
+    research: "اطّلع على البحث",
   },
   sections: {
     about: "نبذة",

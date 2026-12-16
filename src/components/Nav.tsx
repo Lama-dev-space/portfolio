@@ -40,7 +40,7 @@ export default function Nav({ lang, t }: { lang: Locale; t: Dictionary }) {
   const switchHref = onHome && active && active !== "home" ? `${base}#${active}` : base;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-bg/75 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-50">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
         <Link href={`/${lang}#home`} className="font-mono text-lg font-bold" dir="ltr">
           <span className="text-accent">&gt;</span> lama<span className="text-accent">.</span>dev
@@ -51,25 +51,25 @@ export default function Nav({ lang, t }: { lang: Locale; t: Dictionary }) {
             <Link
               key={id}
               href={`/${lang}#${id}`}
-              className={`text-sm transition-colors hover:text-accent ${active === id ? "text-accent" : "text-muted"}`}
+              className={`text-sm transition-colors hover:text-accent ${active === id ? "text-accent" : "text-fg/80"}`}
             >
               {t.nav[id]}
             </Link>
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <ThemeToggle label={t.theme.label} />
           <AccentToggle label={t.accent.label} />
           <Link
             href={switchHref}
-            className="rounded-md border border-border px-3 py-1.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
+            className="rounded-md px-3 py-1.5 text-sm text-fg transition-colors hover:text-accent"
             lang={other}
           >
             {t.switchLang}
           </Link>
           <button
-            className="rounded-md border border-border p-2 lg:hidden"
+            className="rounded-md p-2 lg:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label="Menu"
             aria-expanded={open}
@@ -82,7 +82,7 @@ export default function Nav({ lang, t }: { lang: Locale; t: Dictionary }) {
       </nav>
 
       {open && (
-        <div className="border-t border-border px-5 py-3 lg:hidden">
+        <div className="mx-3 rounded-xl border border-border bg-bg/95 px-5 py-3 lg:hidden">
           {SECTIONS.map((id) => (
             <Link
               key={id}

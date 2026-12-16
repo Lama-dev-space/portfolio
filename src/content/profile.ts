@@ -23,12 +23,6 @@ export const profile = {
       ar: "يتنقل عملي بين عالمين: تدريب النماذج وضبطها باستخدام PyTorch، وبناء البرمجيات المحيطة بها — تطبيقات الويب والأدوات الداخلية والمنتجات المتكاملة. أستمتع بتحويل سير العمل المعقد إلى أدوات يحب الناس استخدامها.",
     },
   ] satisfies T[],
-  /** The terminal lines shown on the home page. */
-  terminal: [
-    { cmd: "whoami", out: { en: "lama — software developer", ar: "lama — software developer" } },
-    { cmd: "cat focus.txt", out: { en: "web · machine learning · data", ar: "web · machine learning · data" } },
-    { cmd: "git log --oneline -1", out: { en: "a1b2c3d  start building my portfolio", ar: "a1b2c3d  start building my portfolio" } },
-  ] as { cmd: string; out: T }[],
   email: "lamasultan1100@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/lama-alamri-b96057293",

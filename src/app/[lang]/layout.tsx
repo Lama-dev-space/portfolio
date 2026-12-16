@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { notFound } from "next/navigation";
 import { IBM_Plex_Sans_Arabic, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "../globals.css";
@@ -8,6 +7,7 @@ import { getDictionary } from "@/i18n/dictionary";
 import { profile } from "@/content/profile";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import InlineScript from "@/components/InlineScript";
 
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" });
@@ -47,12 +47,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       suppressHydrationWarning
       className={`${display.variable} ${code.variable} ${arabic.variable} antialiased`}
     >
+      <head>
+        <InlineScript html={themeScript} />
+      </head>
       <body className="relative min-h-screen flex flex-col">
-        <div aria-hidden className="bg-grid pointer-events-none fixed inset-x-0 top-0 h-[80vh] -z-10" />
         <Nav lang={lang} t={t} />
         <main className="flex-1">{children}</main>
         <Footer lang={lang} t={t} />
-        <Script id="theme" strategy="beforeInteractive">{themeScript}</Script>
       </body>
     </html>
   );

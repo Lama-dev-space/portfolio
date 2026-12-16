@@ -7,7 +7,7 @@ export default function ThemeToggle({ label }: { label: string }) {
     const next = root.dataset.theme === "light" ? "dark" : "light";
     root.classList.add("theme-fade");
     root.dataset.theme = next;
-    setTimeout(() => root.classList.remove("theme-fade"), 350);
+    setTimeout(() => root.classList.remove("theme-fade"), 450);
     try {
       localStorage.setItem("theme", next);
     } catch {}
@@ -19,7 +19,7 @@ export default function ThemeToggle({ label }: { label: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="flex h-9 w-9 items-center justify-center rounded-md border border-border text-fg transition-colors hover:border-accent hover:text-accent"
+      className="flex h-9 w-9 items-center justify-center rounded-md text-fg transition-colors hover:text-accent"
     >
       {/* Moon: shown in dark mode */}
       <svg className="light:hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

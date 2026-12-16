@@ -3,7 +3,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { profile } from "@/content/profile";
 import { certificates, education, experience, skills, spokenLanguages } from "@/content/cv";
-import Terminal from "@/components/Terminal";
+import SoundGame from "@/components/SoundGame";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectFilter from "@/components/ProjectFilter";
 import SocialLinks from "@/components/SocialLinks";
@@ -17,38 +17,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <div className="mx-auto max-w-6xl px-5">
       {/* ── Hero ── */}
-      <section id="home" className="grid min-h-[calc(100vh-72px)] scroll-mt-24 items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr]">
+      <section id="home" className="grid min-h-[calc(100svh-73px)] scroll-mt-24 items-center gap-14 py-12 lg:grid-cols-[1.15fr_1fr]">
         <div className="fade-up">
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-muted">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            {t.hero.available}
-          </p>
+          <p className="mb-6 w-fit rounded-full border border-accent/50 bg-bg/60 px-4 py-1.5 font-mono text-sm text-accent">{t.hero.available}</p>
           <p className="mb-3 font-mono text-accent">{t.hero.greeting}</p>
-          <h1 className="mb-4 text-5xl font-bold tracking-tight sm:text-7xl">{profile.name[lang]}</h1>
-          <h2 className="glow mb-6 text-3xl font-semibold text-accent sm:text-4xl">{profile.title[lang]}</h2>
-          <p className="mb-10 max-w-xl text-lg leading-relaxed text-muted">{profile.tagline[lang]}</p>
+          <h1 className="mb-4 text-5xl font-bold tracking-tight sm:text-7xl rtl:tracking-normal">{profile.name[lang]}</h1>
+          <p className="glow mb-6 text-3xl font-semibold text-accent sm:text-4xl">{profile.title[lang]}</p>
+          <p className="mb-10 max-w-xl text-lg leading-relaxed">{profile.tagline[lang]}</p>
           <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="rounded-lg bg-accent px-6 py-3 font-semibold text-bg transition hover:brightness-110"
-            >
+            <a href="#projects" className="rounded-lg bg-accent px-6 py-3 font-semibold text-bg transition hover:brightness-110">
               {t.hero.cta}
             </a>
-            <a
-              href={profile.cvPdf}
-              download
-              className="rounded-lg border border-accent/50 px-6 py-3 font-semibold text-accent transition hover:bg-accent/10"
-            >
+            <a href={profile.cvPdf} download className="rounded-lg border border-accent/50 px-6 py-3 font-semibold text-accent transition hover:bg-accent/10">
               {t.hero.cv}
             </a>
             <SocialLinks />
           </div>
         </div>
         <div className="fade-up [animation-delay:200ms]">
-          <Terminal lines={profile.terminal.map((l) => ({ cmd: l.cmd, out: l.out[lang] }))} />
+          <SoundGame lang={lang} t={t} />
         </div>
       </section>
 
